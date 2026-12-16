@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sistema de Checklist - CONTROL Y MONITOREO</title>
+  <style>
+    :root {
+      --primary: #485fa0;
+      --primary-hover: #1d4ed8;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #cbd5e1;
+      --ok: #16a34a;
+      --warn: #d97706;
+      --bad: #dc2626;
+    }
+
+    * { box-sizing: border-box; font-family: 'Segoe UI', system-ui, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding: 20px; }
+    .container { max-width: 1000px; margin: 0 auto; }
+
+    header {
+      background: var(--primary);
+      color: white;
+      image-rendering: "";
+      padding: 20px 25px;
+      border-radius: 10px;
+      margin-bottom: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    header h1 { margin: 0; font-size: 1.4rem; }
+    header p { margin: 4px 0 0; font-size: 0.9rem; opacity: 0.85; }
+
+
+    .card {
+      background: var(--card);
+      border-radius: 10px;
+      padding: 20px 25px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+      margin-bottom: 20px;
+    }
+
+    h2 { margin-top: 0; font-size: 1.15rem; border-bottom: 2px solid var(--bg); padding-bottom: 10px; color: var(--primary); }
+
+    .grid-form {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 15px;
+      margin-bottom: 20px;
+    }
+
+    label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 5px; color: var(--text); }
+    input, select, textarea {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 0.95rem;
+    }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--primary); }
+
+    table { width: 100%; border-collapse: collapse; margin-bottom: 20px; }
+    th, td { padding: 12px 10px; border-bottom: 1px solid #e2e8f0; text-align: left; font-size: 0.92rem; }
+    th { background: #f8fafc; font-weight: 700; color: var(--primary); }
+
+    .radio-group { display: flex; gap: 12px; flex-wrap: wrap; }
+    .radio-option { display: flex; align-items: center; gap: 4px; cursor: pointer; font-weight: 600; font-size: 0.85rem; }
+    .radio-option input { width: auto; cursor: pointer; }
+    .opt-ok { color: var(--ok); }
+    .opt-bad { color: var(--bad); }
+    .opt-na { color: var(--muted); }
+
+    .btn {
+      padding: 10px 18px;
+      border: none;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.92rem;
+      transition: background 0.2s;
+    }
+    .btn-primary { background: var(--primary); color: white; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-success { background: var(--ok); color: white; }
+    .btn-success:hover { background: #15803d; }
+    .btn-danger { background: var(--bad); color: white; padding: 6px 10px; font-size: 0.8rem; }
+    .btn-outline { background: white; border: 1px solid var(--border); color: var(--text); }
+    .btn-outline:hover { background: #f8fafc; }
+
+    .actions-bar { display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap; }
+
+    .badge {
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      display: inline-block;
+    }
+    .badge-ok { background: #dcfce7; color: #166534; }
+    .badge-warn { background: #fef3c7; color: #92400e; }
+    .badge-bad { background: #fee2e2; color: #991b1b; }
+
+    @media print {
+      .no-print { display: none !important; }
+      body { background: white; padding: 0; }
+      .card { box-shadow: none; border: 1px solid #ccc; }
+    }
+    header img {
+    height: 80px;         
+    width: 160px;          
+    object-fit: cover;    
+    border-radius: 25px;  
+    background: #dfdc24;
+    padding: 3px;
+  }
+
+  </style>
+    <header>
+      
+        <img src="C:\Users\Monitoreo\Desktop\.vscode\img\logo.png" alt="Logo" />
+        <h1>CONSTRUMAQ</h1>
+       
+      <P> CONTROL Y MONITOREO - BY MILLON</P>
+      </header> 
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <div>
+      <h1>🛠️ Supervisión y Checklist de Maquinaria</h1>
+      <p>CONTROL E INSPECCIÓN - REGISTRO ANOMALIAS</p>
+    </div>
+    <div class="no-print">
+      <button class="btn btn-outline" onclick="window.print()">🖨️ Imprimir / PDF</button>
+    </div>
+  </header>
+
+
+ 
+  <!-- FORMULARIO DE INSPECCIÓN -->
+  <div class="card">
+    <h2>1. Datos Generales de la Inspección</h2>
+    <form id="checklistForm">
+      <div class="grid-form">
+        <div>
+          <label for="fecha">Fecha y Hora *</label>
+          <input type="datetime-local" id="fecha" required />
+        </div>
+        <div>
+          <label for="equipo">Equipo / Maquinaria *</label>
+          <select id="equipo" required>
+            <option value="">-- Seleccionar equipo --</option>
+            <option value="Excavadora CAT 320">Motoniveladora</option>
+            <option value="Retroexcavadora John Deere 310">Retroexcavadora</option>
+            <option value="Montacargas Toyota 2.5T">Tractor</option>
+            <option value="Cargador Frontal Komatsu">Cargadora Frontal</option>
+            <option value="Generador Eléctrico 150kVA">Miniexcavadora</option>
+          </select>
+        </div>
+        <div>
+          <label for="codigo">Código / Placa *</label>
+          <input type="text" id="codigo"  required />
+        </div>
+        <div>
+          <label for="horometro">Horómetro / Kilometraje *</label>
+          <input type="number" id="horometro"  step="0.1" required />
+        </div>
+        <div>
+          <label for="operador">Supervisor *</label>
+          <input type="text" id="operador" placeholder="Nombre completo" required />
+        </div>
+        <div>
+          <label for="operador">Operador *</label>
+          <input type="text" id="operador" placeholder="Nombre completo" required />
+        </div>
+        <div>
+          <label for="turno">Turno</label>
+          <select id="turno">
+            <option value="Diurno">Diurno</option>
+            <option value="Nocturno">Nocturno</option>
+          </select>
+        </div>
+      </div>
+
+      <h2>2. Puntos de Verificación</h2>
+      <div style="overflow-x: auto;">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 5%;">#</th>
+              <th style="width: 22%;">Sistema</th>
+              <th style="width: 38%;">Ítem a Inspeccionar</th>
+              <th style="width: 35%;">Estado</th>
+            </tr>
+          </thead>
+          <tbody id="checklistItems">
+            <!-- Se llena dinámicamente con JS -->
+          </tbody>
+        </table>
+      </div>
+
+      <div style="margin-bottom: 20px;">
+        <label for="observaciones">Observaciones / Fallas detectadas / Acciones correctivas</label>
+        <textarea id="observaciones" rows="3" placeholder="Detalle cualquier fuga, ruido anormal, pieza desgastada o condición insegura..."></textarea>
+      </div>
+
+      <div class="actions-bar no-print">
+        <button type="reset" class="btn btn-outline">Limpiar Formulario</button>
+        <button type="submit" class="btn btn-primary">💾 Guardar Inspección</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- HISTORIAL DE INSPECCIONES -->
+  <div class="card no-print">
+    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 15px;">
+      <h2 style="border: none; margin: 0; padding: 0;">3. Historial de Supervisiones Guardadas</h2>
+      <button class="btn btn-success" onclick="exportarCSV()">📊 Exportar a Excel (CSV)</button>
+    </div>
+
+    <div style="overflow-x: auto;">
+      <table>
+        <thead>
+          <tr>
+            <th>Fecha</th>
+            <th>Equipo (Código)</th>
+            <th>Horómetro</th>
+            <th>Supervisor</th>
+            <th>Resultado</th>
+            <th>Observaciones</th>
+            <th>Acción</th>
+          </tr>
+        </thead>
+        <tbody id="historialTabla">
+          <!-- Registros guardados -->
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+
+
+
+<script>
+  // Lista configurable de ítems de inspección
+  const itemsChecklist = [
+    { sistema: "Niveles y Fluidos", descripcion: "Nivel de aceite de motor y ausencia de fugas" },
+    { sistema: "Niveles y Fluidos", descripcion: "Nivel de refrigerante y estado de mangueras" },
+    { sistema: "Niveles y Fluidos", descripcion: "Nivel de aceite hidráulico y cilindros sin fugas" },
+    { sistema: "Sistema Eléctrico", descripcion: "Estado de batería, bornes, luces de trabajo y alarma de retroceso" },
+    { sistema: "Sistema Mecánico", descripcion: "Frenos de servicio, freno de parqueo y dirección" },
+    { sistema: "Estructura y Rodaje", descripcion: "Vidrios / Estado de neumáticos / orugas, pernos y pasadores" },
+    { sistema: "Seguridad (EPP)", descripcion: "Cinturón de seguridad, extintor vigente, espejos y cabina limpia" },
+    { sistema: "Tablero de Control", descripcion: "Indicadores, horómetro y ausencia de testigos de falla activos" }
+  ];
+
+  // Inicializar fecha actual y tabla de ítems
+  window.addEventListener("DOMContentLoaded", () => {
+    const now = new Date();
+    now.setMinutes(now.getMinutes() - now.getTimezoneOffset());
+    document.getElementById("fecha").value = now.toISOString().slice(0, 16);
+
+    renderChecklistItems();
+    renderHistorial();
+  });
+
+  function renderChecklistItems() {
+    const tbody = document.getElementById("checklistItems");
+    tbody.innerHTML = itemsChecklist.map((item, idx) => `
+      <tr>
+        <td>${idx + 1}</td>
+        <td><strong>${item.sistema}</strong></td>
+        <td>${item.descripcion}</td>
+        <td>
+          <div class="radio-group">
+            <label class="radio-option opt-ok">
+              <input type="radio" name="item_${idx}" value="OK" required /> ✔️ Conforme
+            </label>
+            <label class="radio-option opt-bad">
+              <input type="radio" name="item_${idx}" value="FALLA" /> ❌ Falla
+            </label>
+            <label class="radio-option opt-na">
+              <input type="radio" name="item_${idx}" value="N/A" /> ➖ N/A
+            </label>
+          </div>
+        </td>
+      </tr>
+    `).join("");
+  }
+
+  
+
+  // Guardar formulario
+  document.getElementById("checklistForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    let fallas = 0;
+    const respuestas = itemsChecklist.map((item, idx) => {
+      const val = document.querySelector(`input[name="item_${idx}"]:checked`).value;
+      if (val === "FALLA") fallas++;
+      return { sistema: item.sistema, descripcion: item.descripcion, estado: val };
+    });
+
+    const registro = {
+      id: Date.now(),
+      fecha: document.getElementById("fecha").value.replace("T", " "),
+      equipo: document.getElementById("equipo").value,
+      codigo: document.getElementById("codigo").value.trim().toUpperCase(),
+      horometro: document.getElementById("horometro").value,
+      operador: document.getElementById("operador").value.trim(),
+      turno: document.getElementById("turno").value,
+      observaciones: document.getElementById("observaciones").value.trim() || "Sin novedades",
+      fallas: fallas,
+      estadoGeneral: fallas === 0 ? "OPERATIVO" : (fallas <= 2 ? "OBSERVACIÓN" : "INOPERATIVO"),
+      detalle: respuestas
+    };
+
+    const historial = JSON.parse(localStorage.getItem("checklists_maquinaria") || "[]");
+    historial.unshift(registro);
+    localStorage.setItem("checklists_maquinaria", JSON.stringify(historial));
+
+    alert(`Inspección guardada. Estado del equipo: ${registro.estadoGeneral}`);
+    this.reset();
+    renderHistorial();
+  });
+
+  // Mostrar historial
+  function renderHistorial() {
+    const historial = JSON.parse(localStorage.getItem("checklists_maquinaria") || "[]");
+    const tbody = document.getElementById("historialTabla");
+
+    if (historial.length === 0) {
+      tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; color:#64748b;">Aún no hay inspecciones registradas.</td></tr>`;
+      return;
+    }
+
+    tbody.innerHTML = historial.map(reg => {
+      let badgeClass = "badge-ok";
+      if (reg.estadoGeneral === "OBSERVACIÓN") badgeClass = "badge-warn";
+      if (reg.estadoGeneral === "INOPERATIVO") badgeClass = "badge-bad";
+
+      return `
+        <tr>
+          <td>${reg.fecha}</td>
+          <td><strong>${reg.equipo}</strong><br><small>${reg.codigo}</small></td>
+          <td>${reg.horometro} hrs</td>
+          <td>${reg.operador}<br><small>Turno: ${reg.turno}</small></td>
+          <td><span class="badge ${badgeClass}">${reg.estadoGeneral} (${reg.fallas} fallas)</span></td>
+          <td>${reg.observaciones}</td>
+          <td><button class="btn btn-danger" onclick="eliminarRegistro(${reg.id})">Eliminar</button></td>
+        </tr>
+      `;
+    }).join("");
+  }
+
+  function eliminarRegistro(id) {
+    if (!confirm("¿Seguro que deseas eliminar este registro?")) return;
+    let historial = JSON.parse(localStorage.getItem("checklists_maquinaria") || "[]");
+    historial = historial.filter(item => item.id !== id);
+    localStorage.setItem("checklists_maquinaria", JSON.stringify(historial));
+    renderHistorial();
+  }
+
+  // Exportar a CSV
+  function exportarCSV() {
+    const historial = JSON.parse(localStorage.getItem("checklists_maquinaria") || "[]");
+    if (historial.length === 0) {
+      alert("No hay datos para exportar.");
+      return;
+    }
+
+    let csv = "\uFEFFFecha;Equipo;Codigo;Horometro;Supervisor;Turno;Estado General;Fallas;Observaciones\n";
+    historial.forEach(r => {
+      csv += `"${r.fecha}";"${r.equipo}";"${r.codigo}";"${r.horometro}";"${r.operador}";"${r.turno}";"${r.estadoGeneral}";"${r.fallas}";"${r.observaciones.replace(/"/g, '""')}"\n`;
+    });
+
+    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(blob);
+    link.download = `Reporte_Maquinaria_${new Date().toISOString().slice(0,10)}.csv`;
+    link.click();
+  }
+
+  
+</script>
+</body>
+</html>
+
+
